@@ -9,6 +9,7 @@ on:
     paths:
       - index.html
       - scripts/sync_cv.py
+      - scripts/live_cv.js
       - .github/workflows/sync-cv.yml
 
 permissions:
@@ -30,6 +31,7 @@ jobs:
         env:
           CV_SHEET_ID: ${{ secrets.CV_SHEET_ID }}
           CV_SHEET_GID: ${{ vars.CV_SHEET_GID }}
+          CV_LIVE_ENDPOINT: ${{ vars.CV_LIVE_ENDPOINT }}
         run: python3 scripts/sync_cv.py index.html _site/index.html
       - uses: actions/upload-pages-artifact@v4
         with:

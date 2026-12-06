@@ -3,7 +3,9 @@
 import argparse
 import base64
 import csv
+import hashlib
 import io
+import json
 import math
 import os
 import re
@@ -266,6 +268,27 @@ def render(html, profile, sections):
     return html
 
 
+def enable_live_refresh(html, endpoint):
+    if not re.fullmatch(r"https://script\.google\.com/macros/s/[A-Za-z0-9_-]+/exec", endpoint):
+        raise ValueError("CV_LIVE_ENDPOINT must be a deployed Google Apps Script /exec URL.")
+    script_path = Path(__file__).with_name("live_cv.js")
+    script = script_path.read_text(encoding="utf-8").replace(
+        "__CV_LIVE_ENDPOINT__", json.dumps(endpoint), 1,
+    )
+    digest = base64.b64encode(hashlib.sha256(script.encode("utf-8")).digest()).decode("ascii")
+    html = replace_once(
+        r"script-src 'sha256-[A-Za-z0-9+/=]+'",
+        lambda match: match[0] + f" 'sha256-{digest}'",
+        html,
+    )
+    html = replace_once(
+        r"connect-src 'none'",
+        "connect-src https://script.google.com https://script.googleusercontent.com",
+        html,
+    )
+    return replace_once(r"</body>", lambda _: f"<script>{script}</script>\n</body>", html)
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("template", type=Path)
@@ -273,6 +296,7 @@ def main():
     args = parser.parse_args()
     sheet_id = os.environ.get("CV_SHEET_ID", "").strip()
     gid = os.environ.get("CV_SHEET_GID", "").strip() or "0"
+    endpoint = os.environ.get("CV_LIVE_ENDPOINT", "").strip()
     if not re.fullmatch(r"[A-Za-z0-9_-]+", sheet_id):
         parser.exit(1, "Set CV_SHEET_ID to the Google Sheets document ID.\n")
     if not re.fullmatch(r"[0-9]+", gid):
@@ -280,6 +304,8 @@ def main():
     try:
         profile, sections = read_cv(sheet_id, gid)
         html = render(args.template.read_text(encoding="utf-8"), profile, sections)
+        if endpoint:
+            html = enable_live_refresh(html, endpoint)
         if sheet_id in html:
             raise ValueError("The source spreadsheet ID must not be published.")
     except (URLError, OSError, UnicodeError, csv.Error, ValueError) as error:
