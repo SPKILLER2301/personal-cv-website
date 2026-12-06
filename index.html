@@ -3,9 +3,12 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="referrer" content="no-referrer" />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; base-uri 'none'; form-action 'none'; script-src 'self'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data:; connect-src 'none'" />
   <title>CV — Phạm Hoàng Hà</title>
   <link id="faviconLink" rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0%25' stop-color='%23262626'/%3E%3Cstop offset='100%25' stop-color='%23444444'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect x='2' y='2' width='60' height='60' rx='15' fill='url(%23g)' stroke='%23ffffff' stroke-opacity='0.22' stroke-width='2'/%3E%3Ccircle cx='50' cy='14' r='4.5' fill='%2310B981'/%3E%3Ctext x='31' y='38' dominant-baseline='middle' text-anchor='middle' fill='%23ffffff' font-family='system-ui,-apple-system,Segoe UI,Arial,sans-serif' font-weight='800' font-size='27' letter-spacing='-1'%3ECV%3C/text%3E%3C/svg%3E" />
-  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <link rel="stylesheet" href="cv.css" />
+  <script src="cv.js" defer></script>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Oswald:wght@500;600;700&display=swap" rel="stylesheet" />
@@ -47,8 +50,7 @@
 <body class="bg-slate-200 text-slate-800 antialiased py-4 sm:py-5 px-3 sm:px-6">
 
   <!-- Minimal Top Bar (hidden when printing) -->
-  <div class="no-print max-w-[900px] mx-auto mb-2.5 flex items-center justify-between gap-3">
-    <span id="syncStatus" class="text-[11px] font-medium text-slate-500"></span>
+  <div class="no-print max-w-[900px] mx-auto mb-2.5 flex items-center justify-end gap-3">
     <div class="flex items-center gap-2">
       <button id="fitToggleBtn" type="button" class="hidden md:inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg border border-slate-300 bg-white hover:bg-slate-50 text-slate-700 text-xs font-semibold shadow-sm transition-colors">
         <span id="fitToggleLabel">Đang căn vừa màn hình</span>
@@ -71,13 +73,13 @@
       <aside class="md:col-span-4 bg-[#3B3B3B] text-white px-6 py-7 flex flex-col gap-5">
         <!-- Circular Avatar -->
         <div class="flex justify-center">
-          <div id="avatarBox" class="w-32 h-32 rounded-full overflow-hidden bg-[#4E4E4E] border-2 border-white/20 flex items-center justify-center shadow-md"></div>
+          <div id="avatarBox" class="w-32 h-32 rounded-full overflow-hidden bg-[#4E4E4E] border-2 border-white/20 flex items-center justify-center shadow-md"><span class="font-display text-3xl font-bold tracking-widest text-white/90">PH</span></div>
         </div>
 
         <!-- GIỚI THIỆU -->
         <section>
           <h2 class="font-display text-sm tracking-widest uppercase font-semibold text-white mb-2">Giới thiệu</h2>
-          <p id="cvSummary" class="text-[12px] leading-relaxed text-neutral-300"></p>
+          <p id="cvSummary" class="text-[12px] leading-relaxed text-neutral-300">Sinh viên ngành Khoa học Máy tính tại Trường Đại học Bách Khoa TP.HCM với định hướng phát triển chuyên sâu về Trí tuệ Nhân tạo (AI). Có nền tảng lập trình C/C++, Python, Rust, Java và khả năng ứng dụng thành thạo các công cụ AI vào học tập và giải quyết bài toán kỹ thuật.</p>
         </section>
 
         <div class="border-t border-white/20"></div>
@@ -85,7 +87,27 @@
         <!-- THÔNG TIN CÁ NHÂN -->
         <section class="space-y-2.5">
           <h2 class="font-display text-sm tracking-widest uppercase font-semibold text-white">Thông tin cá nhân</h2>
-          <div id="personalInfoList" class="space-y-2 text-[11.5px]"></div>
+          <div id="personalInfoList" class="space-y-2 text-[11.5px]">
+            <div>
+              <p class="font-semibold text-white">Ngày sinh</p>
+              <p class="text-neutral-300">11/07/2006</p>
+            </div>
+            <div>
+              <p class="font-semibold text-white">GitHub</p>
+              <a href="https://github.com/SPKILLER2301" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1 text-neutral-200 hover:text-white underline decoration-white/35 underline-offset-2 transition-colors font-mono text-[11.5px]">
+                <span>github.com/SPKILLER2301</span>
+                <span class="no-print text-[10px] opacity-75">↗</span>
+              </a>
+            </div>
+            <div>
+              <p class="font-semibold text-white">Định hướng</p>
+              <p class="text-neutral-300">Trí tuệ Nhân tạo (AI)</p>
+            </div>
+            <div>
+              <p class="font-semibold text-white">Sẵn sàng làm việc</p>
+              <p class="text-neutral-300">Thực tập / Bán thời gian</p>
+            </div>
+          </div>
         </section>
 
         <div class="border-t border-white/20"></div>
@@ -93,14 +115,25 @@
         <!-- NGOẠI NGỮ -->
         <section class="space-y-2.5">
           <h2 class="font-display text-sm tracking-widest uppercase font-semibold text-white">Ngoại ngữ</h2>
-          <div id="languagesList" class="space-y-2.5 text-[11px] uppercase tracking-wider text-neutral-200"></div>
-        </section>
-
-        <!-- THÀNH TÍCH (tự ẩn nếu chưa có) -->
-        <div id="achievementsDivider" class="hidden border-t border-white/20"></div>
-        <section id="achievementsSection" class="hidden space-y-2">
-          <h2 class="font-display text-sm tracking-widest uppercase font-semibold text-white">Thành tích</h2>
-          <div id="achievementsList" class="text-[11.5px] text-neutral-300 space-y-1.5"></div>
+          <div id="languagesList" class="space-y-2.5 text-[11px] uppercase tracking-wider text-neutral-200">
+            <div>
+              <div class="flex justify-between mb-1">
+                <span>Tiếng Việt</span>
+                <span class="text-neutral-400">Bản ngữ</span>
+              </div>
+              <div class="h-1.5 w-full bg-white/20">
+                <div class="h-full bg-white" style="width: 100%"></div>
+              </div>
+            </div>
+            <div>
+              <div class="flex justify-between mb-1">
+                <span>Tiếng Anh</span>
+              </div>
+              <div class="h-1.5 w-full bg-white/20">
+                <div class="h-full bg-white" style="width: 100%"></div>
+              </div>
+            </div>
+          </div>
         </section>
 
         <div class="border-t border-white/20"></div>
@@ -108,7 +141,7 @@
         <!-- SỞ THÍCH -->
         <section>
           <h2 class="font-display text-sm tracking-widest uppercase font-semibold text-white mb-1.5">Sở thích</h2>
-          <p id="cvInterests" class="text-[11px] uppercase tracking-wider text-neutral-300 leading-relaxed"></p>
+          <p id="cvInterests" class="text-[11px] uppercase tracking-wider text-neutral-300 leading-relaxed">Chơi game · Kiểm thử công nghệ mới · Ăn uống</p>
         </section>
       </aside>
 
@@ -118,8 +151,8 @@
         <!-- Top Header -->
         <header class="flex flex-col sm:flex-row sm:items-start justify-between gap-5 pb-1">
           <div>
-            <h1 id="cvName" class="font-display text-4xl sm:text-[40px] font-bold uppercase tracking-wide leading-[1.06] text-[#2B2B2B]"></h1>
-            <p id="cvHeadline" class="font-display text-xs sm:text-sm uppercase tracking-[0.22em] text-neutral-500 mt-1.5"></p>
+            <h1 id="cvName" class="font-display text-4xl sm:text-[40px] font-bold uppercase tracking-wide leading-[1.06] text-[#2B2B2B]">Phạm Hoàng Hà</h1>
+            <p id="cvHeadline" class="font-display text-xs sm:text-sm uppercase tracking-[0.22em] text-neutral-500 mt-1.5">Khoa học Máy tính · Định hướng AI</p>
           </div>
 
           <div class="space-y-2 text-[11.5px] text-neutral-600 sm:min-w-[230px]">
@@ -129,7 +162,7 @@
                   <path fill-rule="evenodd" d="M5.05 4.05a7 7 0 119.9 9.9L10 18.9l-4.95-4.95a7 7 0 010-9.9zM10 11a2 2 0 100-4 2 2 0 000 4z" clip-rule="evenodd" />
                 </svg>
               </span>
-              <span id="cvLocation"></span>
+              <span id="cvLocation">Đông Hòa, TP. Hồ Chí Minh, Việt Nam</span>
             </div>
 
             <div class="flex items-center gap-2.5 pb-1.5 border-b border-neutral-200">
@@ -138,7 +171,7 @@
                   <path d="M2 3a1 1 0 011-1h2.153a1 1 0 01.986.836l.74 4.435a1 1 0 01-.54 1.06l-1.548.773a11.037 11.037 0 006.105 6.105l.774-1.548a1 1 0 011.059-.54l4.435.74a1 1 0 01.836.986V17a1 1 0 01-1 1h-2C7.82 18 2 12.18 2 5V3z" />
                 </svg>
               </span>
-              <span id="cvPhone"></span>
+              <span id="cvPhone">+84 984 681 959</span>
             </div>
 
             <button id="copyEmailBtn" type="button" class="w-full flex items-center gap-2.5 text-left hover:text-black transition-colors">
@@ -148,382 +181,100 @@
                   <path d="M18 8.118l-8 4-8-4V14a2 2 0 002 2h12a2 2 0 002-2V8.118z" />
                 </svg>
               </span>
-              <span id="cvEmail" class="truncate"></span>
+              <span id="cvEmail" class="truncate">ha.phamhoang206@gmail.com</span>
             </button>
           </div>
         </header>
 
-        <!-- Dynamic Sections -->
-        <div id="dynamicSections" class="flex flex-col gap-5"></div>
+        <div class="flex flex-col gap-5">
+          <section>
+            <h2 class="font-display text-base font-semibold uppercase tracking-wider text-[#2B2B2B] pb-1.5 border-b border-neutral-400">
+              Kinh nghiệm làm việc
+            </h2>
+            <div class="mt-3.5 space-y-4">
+              <div class="grid grid-cols-1 sm:grid-cols-12 gap-2 sm:gap-0">
+                <div class="sm:col-span-4 pr-4">
+                  <p class="text-[12px] font-bold uppercase text-[#2B2B2B]">ĐH Bách Khoa TP.HCM</p>
+                  <p class="text-[11.5px] text-neutral-500">Đông Hòa TP. Hồ Chí Minh</p>
+                  <p class="text-[11px] text-neutral-500 mt-0.5">08/2024 - Hiện tại</p>
+                </div>
+                <div class="sm:col-span-8 relative sm:pl-6 sm:border-l border-neutral-400">
+                  <span class="hidden sm:block absolute -left-[5px] top-1.5 w-2.5 h-2.5 rounded-full bg-[#3B3B3B]"></span>
+                  <p class="text-[12px] text-neutral-600 mt-1 leading-relaxed">Theo học chuyên ngành Khoa học Máy tính rèn luyện tư duy lập trình với C/C++ Python Rust Java và tìm hiểu ứng dụng Trí tuệ Nhân tạo.</p>
+                </div>
+              </div>
+            </div>
+          </section>
+          <section>
+            <h2 class="font-display text-base font-semibold uppercase tracking-wider text-[#2B2B2B] pb-1.5 border-b border-neutral-400">
+              Học vấn
+            </h2>
+            <div class="mt-3.5 space-y-4">
+              <div class="grid grid-cols-1 sm:grid-cols-12 gap-2 sm:gap-0">
+                <div class="sm:col-span-4 pr-4">
+                  <p class="text-[12px] font-bold uppercase text-[#2B2B2B]">ĐH Bách Khoa TP.HCM</p>
+                  <p class="text-[11.5px] text-neutral-500">TP. Hồ Chí Minh</p>
+                  <p class="text-[11px] text-neutral-500 mt-0.5">2024 - 2028 (Dự kiến)</p>
+                </div>
+                <div class="sm:col-span-8 relative sm:pl-6 sm:border-l border-neutral-400">
+                  <span class="hidden sm:block absolute -left-[5px] top-1.5 w-2.5 h-2.5 rounded-full bg-[#3B3B3B]"></span>
+                  <div class="flex justify-end">
+                    <span class="text-[11.5px] font-bold text-[#2B2B2B]">GPA: 3.40 / 4.00</span>
+                  </div>
+                  <p class="text-[12px] text-neutral-600 mt-1 leading-relaxed">Chuyên ngành Khoa học Máy tính định hướng Trí tuệ Nhân tạo (AI).</p>
+                </div>
+              </div>
+            </div>
+          </section>
+          <section>
+            <h2 class="font-display text-base font-semibold uppercase tracking-wider text-[#2B2B2B] pb-1.5 border-b border-neutral-400">
+              Kỹ năng
+            </h2>
+            <div class="mt-3.5 grid grid-cols-1 sm:grid-cols-2 gap-x-8 gap-y-3.5 text-[11px] uppercase tracking-wider font-medium text-[#2B2B2B]">
+              <div>
+                <p class="mb-1">C / C++</p>
+                <div class="h-1.5 w-full bg-neutral-200">
+                  <div class="h-full bg-[#3B3B3B]" style="width: 80%"></div>
+                </div>
+              </div>
+              <div>
+                <p class="mb-1">Python</p>
+                <div class="h-1.5 w-full bg-neutral-200">
+                  <div class="h-full bg-[#3B3B3B]" style="width: 80%"></div>
+                </div>
+              </div>
+              <div>
+                <p class="mb-1">Rust</p>
+                <div class="h-1.5 w-full bg-neutral-200">
+                  <div class="h-full bg-[#3B3B3B]" style="width: 70%"></div>
+                </div>
+              </div>
+              <div>
+                <p class="mb-1">Java</p>
+                <div class="h-1.5 w-full bg-neutral-200">
+                  <div class="h-full bg-[#3B3B3B]" style="width: 70%"></div>
+                </div>
+              </div>
+              <div>
+                <p class="mb-1">HTML / CSS / JavaScript (Cơ bản)</p>
+                <div class="h-1.5 w-full bg-neutral-200">
+                  <div class="h-full bg-[#3B3B3B]" style="width: 60%"></div>
+                </div>
+              </div>
+              <div>
+                <p class="mb-1">Sử dụng các công cụ AI</p>
+                <div class="h-1.5 w-full bg-neutral-200">
+                  <div class="h-full bg-[#3B3B3B]" style="width: 85%"></div>
+                </div>
+              </div>
+            </div>
+          </section>
+        </div>
       </div>
     </main>
   </div>
 
   <!-- Toast -->
   <div id="toast" class="no-print hidden fixed bottom-5 right-5 z-50 px-4 py-2.5 rounded-xl bg-[#3B3B3B] text-white text-xs font-medium shadow-lg"></div>
-
-  <script>
-    const SHEET_ID = "1-RDBKNPx-NSPlSYMk9jQBYlH0fuxJtJ9VM8qIhvu4ZA";
-    const SHEET_NAME = "CV_Data";
-
-    const DEFAULT_CV_DATA = {
-      profile: {
-        name: "Phạm Hoàng Hà",
-        headline: "Khoa học Máy tính · Định hướng AI",
-        avatarUrl: "",
-        location: "Đông Hòa, TP. Hồ Chí Minh, Việt Nam",
-        phone: "+84 984 681 959",
-        email: "ha.phamhoang206@gmail.com",
-        summary:
-          "Sinh viên ngành Khoa học Máy tính tại Trường Đại học Bách Khoa TP.HCM với định hướng phát triển chuyên sâu về Trí tuệ Nhân tạo (AI). Có nền tảng lập trình C/C++, Python, Rust, Java và khả năng ứng dụng thành thạo các công cụ AI vào học tập và giải quyết bài toán kỹ thuật.",
-        interests: "Chơi game · Kiểm thử công nghệ mới · Ăn uống",
-      },
-      personalInfo: [
-        { label: "Ngày sinh", value: "11/07/2006" },
-        { label: "GitHub", value: "github.com/SPKILLER2301", url: "https://github.com/SPKILLER2301", mono: true },
-        { label: "Định hướng", value: "Trí tuệ Nhân tạo (AI)" },
-        { label: "Sẵn sàng làm việc", value: "Thực tập / Bán thời gian" },
-      ],
-      languages: [
-        { name: "Tiếng Việt", level: "Bản ngữ", percent: 100 },
-        { name: "Tiếng Anh", level: "", percent: 0 },
-      ],
-      achievements: [],
-      timelineSections: [
-        {
-          heading: "Kinh nghiệm làm việc",
-          items: [
-            {
-              org: "ĐH Bách Khoa TP.HCM",
-              sub: "Đông Hòa, TP. Hồ Chí Minh",
-              period: "08/2024 - Hiện tại",
-              role: "Sinh viên Khoa học Máy tính",
-              desc: "Theo học chuyên ngành Khoa học Máy tính, rèn luyện tư duy lập trình với C/C++, Python, Rust, Java và tìm hiểu ứng dụng Trí tuệ Nhân tạo.",
-            },
-          ],
-        },
-        {
-          heading: "Dự án kỹ thuật",
-          items: [],
-        },
-        {
-          heading: "Học vấn",
-          items: [
-            {
-              org: "ĐH Bách Khoa TP.HCM",
-              sub: "TP. Hồ Chí Minh",
-              period: "2024 - 2028 (Dự kiến)",
-              role: "Cử nhân Khoa học Máy tính",
-              badge: "GPA: 3.40 / 4.00",
-              desc: "Chuyên ngành Khoa học Máy tính, định hướng Trí tuệ Nhân tạo (AI).",
-            },
-          ],
-        },
-      ],
-      skills: [
-        { name: "C / C++", percent: 80 },
-        { name: "Python", percent: 80 },
-        { name: "Rust", percent: 70 },
-        { name: "Java", percent: 70 },
-        { name: "HTML / CSS / JavaScript (Cơ bản)", percent: 60 },
-        { name: "Sử dụng các công cụ AI", percent: 85 },
-      ],
-    };
-
-    let activeData = DEFAULT_CV_DATA;
-    let fitToScreen = true;
-
-    function escapeHtml(str) {
-      return String(str || "")
-        .replace(/&/g, "&amp;")
-        .replace(/</g, "&lt;")
-        .replace(/>/g, "&gt;")
-        .replace(/"/g, "&quot;");
-    }
-
-    function normalizeAvatarUrl(url) {
-      if (!url) return "";
-      const match1 = url.match(/drive\.google\.com\/file\/d\/([^/]+)/);
-      if (match1) return `https://lh3.googleusercontent.com/d/${match1[1]}`;
-      const match2 = url.match(/drive\.google\.com\/open\?id=([^&]+)/);
-      if (match2) return `https://lh3.googleusercontent.com/d/${match2[1]}`;
-      return url;
-    }
-
-    function updateFavicon(initials) {
-      const svg = `<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><rect width='64' height='64' rx='14' fill='%233B3B3B'/><text x='50%25' y='54%25' dominant-baseline='middle' text-anchor='middle' fill='%23ffffff' font-family='Arial,sans-serif' font-weight='700' font-size='28'>${escapeHtml(initials)}</text></svg>`;
-      document.getElementById("faviconLink").href = "data:image/svg+xml," + encodeURIComponent(svg);
-    }
-
-    function applyAutoFit() {
-      const wrapper = document.getElementById("cvScaleWrapper");
-      const sheet = document.getElementById("cvSheet");
-      sheet.style.transform = "";
-      wrapper.style.height = "";
-
-      if (!fitToScreen || window.innerWidth < 768) return;
-
-      const availableHeight = window.innerHeight - 76;
-      const sheetHeight = sheet.scrollHeight;
-      if (sheetHeight > availableHeight && availableHeight > 300) {
-        const scale = Math.max(0.65, availableHeight / sheetHeight);
-        sheet.style.transform = `scale(${scale.toFixed(4)})`;
-        wrapper.style.height = `${Math.ceil(sheetHeight * scale)}px`;
-      }
-    }
-
-    function renderCV(data) {
-      activeData = data;
-      const p = data.profile;
-      document.title = `CV — ${p.name}`;
-      document.getElementById("cvName").textContent = p.name;
-      document.getElementById("cvHeadline").textContent = p.headline;
-      document.getElementById("cvLocation").textContent = p.location;
-      document.getElementById("cvPhone").textContent = p.phone;
-      document.getElementById("cvEmail").textContent = p.email;
-      document.getElementById("cvSummary").textContent = p.summary;
-      document.getElementById("cvInterests").textContent = p.interests;
-
-      const parts = p.name.trim().split(/\s+/).filter(Boolean);
-      const initials = parts.length >= 2
-        ? (parts[0][0] + parts[parts.length - 1][0]).toUpperCase()
-        : (p.name.slice(0, 2) || "CS").toUpperCase();
-
-      const avatarBox = document.getElementById("avatarBox");
-      const avatarSrc = normalizeAvatarUrl(p.avatarUrl);
-      if (avatarSrc) {
-        avatarBox.innerHTML = `<img src="${escapeHtml(avatarSrc)}" alt="${escapeHtml(p.name)}" class="w-full h-full object-cover" />`;
-      } else {
-        avatarBox.innerHTML = `<span class="font-display text-3xl font-bold tracking-widest text-white/90">${escapeHtml(initials)}</span>`;
-      }
-
-      document.getElementById("personalInfoList").innerHTML = data.personalInfo
-        .map((item) => {
-          const textClass = item.mono ? "font-mono text-[11.5px]" : "";
-          const valueHtml = item.url
-            ? `<a href="${escapeHtml(item.url)}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1 text-neutral-200 hover:text-white underline decoration-white/35 underline-offset-2 transition-colors ${textClass}">
-                 <span>${escapeHtml(item.value)}</span>
-                 <span class="no-print text-[10px] opacity-75">↗</span>
-               </a>`
-            : `<p class="text-neutral-300 ${textClass}">${escapeHtml(item.value)}</p>`;
-
-          return `<div><p class="font-semibold text-white">${escapeHtml(item.label)}</p>${valueHtml}</div>`;
-        })
-        .join("");
-
-      document.getElementById("languagesList").innerHTML = data.languages
-        .map((lang) => `
-          <div>
-            <div class="flex justify-between mb-1">
-              <span>${escapeHtml(lang.name)}</span>
-              ${lang.level ? `<span class="text-neutral-400">${escapeHtml(lang.level)}</span>` : ""}
-            </div>
-            <div class="h-1.5 w-full bg-white/20">
-              <div class="h-full bg-white" style="width: ${Math.max(0, Math.min(100, lang.percent || 0))}%"></div>
-            </div>
-          </div>
-        `)
-        .join("");
-
-      const achSection = document.getElementById("achievementsSection");
-      const achDivider = document.getElementById("achievementsDivider");
-      if (data.achievements && data.achievements.length > 0) {
-        achSection.classList.remove("hidden");
-        achDivider.classList.remove("hidden");
-        document.getElementById("achievementsList").innerHTML = data.achievements
-          .map((ach) => `<p><span class="font-semibold text-white">${escapeHtml(ach.title)}:</span> ${escapeHtml(ach.detail)}</p>`)
-          .join("");
-      } else {
-        achSection.classList.add("hidden");
-        achDivider.classList.add("hidden");
-      }
-
-      const timelineHtml = data.timelineSections
-        .filter((sec) => sec.items && sec.items.length > 0)
-        .map((sec) => `
-          <section>
-            <h2 class="font-display text-base font-semibold uppercase tracking-wider text-[#2B2B2B] pb-1.5 border-b border-neutral-400">
-              ${escapeHtml(sec.heading)}
-            </h2>
-            <div class="mt-3.5 space-y-4">
-              ${sec.items.map((item) => {
-                const orgHtml = item.url
-                  ? `<a href="${escapeHtml(item.url)}" target="_blank" rel="noopener noreferrer" class="text-[12px] font-bold uppercase text-[#2B2B2B] hover:underline underline-offset-2">${escapeHtml(item.org)}</a>`
-                  : `<p class="text-[12px] font-bold uppercase text-[#2B2B2B]">${escapeHtml(item.org)}</p>`;
-
-                const linkPill = item.url
-                  ? `<a href="${escapeHtml(item.url)}" target="_blank" rel="noopener noreferrer" class="no-print inline-flex items-center px-2 py-0.5 rounded bg-neutral-100 hover:bg-neutral-200 text-[10.5px] font-semibold text-[#2B2B2B] transition-colors">${escapeHtml(item.urlLabel || "Liên kết ↗")}</a>`
-                  : "";
-
-                return `
-                  <div class="grid grid-cols-1 sm:grid-cols-12 gap-2 sm:gap-0">
-                    <div class="sm:col-span-4 pr-4">
-                      ${orgHtml}
-                      <p class="text-[11.5px] text-neutral-500">${escapeHtml(item.sub)}</p>
-                      <p class="text-[11px] text-neutral-500 mt-0.5">${escapeHtml(item.period)}</p>
-                    </div>
-                    <div class="sm:col-span-8 relative sm:pl-6 sm:border-l border-neutral-400">
-                      <span class="hidden sm:block absolute -left-[5px] top-1.5 w-2.5 h-2.5 rounded-full bg-[#3B3B3B]"></span>
-                      <div class="flex flex-wrap items-baseline justify-between gap-2">
-                        <h3 class="text-[13px] font-bold text-[#2B2B2B]">${escapeHtml(item.role)}</h3>
-                        <div class="flex items-center gap-2">
-                          ${item.badge ? `<span class="text-[11.5px] font-bold text-[#2B2B2B]">${escapeHtml(item.badge)}</span>` : ""}
-                          ${linkPill}
-                        </div>
-                      </div>
-                      <p class="text-[12px] text-neutral-600 mt-1 leading-relaxed">${escapeHtml(item.desc)}</p>
-                    </div>
-                  </div>
-                `;
-              }).join("")}
-            </div>
-          </section>
-        `)
-        .join("");
-
-      const skillsHtml = data.skills.length > 0 ? `
-        <section>
-          <h2 class="font-display text-base font-semibold uppercase tracking-wider text-[#2B2B2B] pb-1.5 border-b border-neutral-400">
-            Kỹ năng
-          </h2>
-          <div class="mt-3.5 grid grid-cols-1 sm:grid-cols-2 gap-x-8 gap-y-3.5 text-[11px] uppercase tracking-wider font-medium text-[#2B2B2B]">
-            ${data.skills.map((s) => `
-              <div>
-                <p class="mb-1">${escapeHtml(s.name)}</p>
-                <div class="h-1.5 w-full bg-neutral-200">
-                  <div class="h-full bg-[#3B3B3B]" style="width: ${Math.max(0, Math.min(100, s.percent))}%"></div>
-                </div>
-              </div>
-            `).join("")}
-          </div>
-        </section>
-      ` : "";
-
-      document.getElementById("dynamicSections").innerHTML = timelineHtml + skillsHtml;
-      requestAnimationFrame(applyAutoFit);
-    }
-
-    function parseSheetPayload(rawText) {
-      const start = rawText.indexOf("{");
-      const end = rawText.lastIndexOf("}");
-      if (start === -1 || end === -1) throw new Error("Invalid response");
-      const json = JSON.parse(rawText.slice(start, end + 1));
-      const rows = (json.table && json.table.rows) || [];
-
-      const parsed = {
-        profile: { ...DEFAULT_CV_DATA.profile },
-        personalInfo: [],
-        languages: [],
-        achievements: [],
-        timelineSections: [
-          { heading: "Kinh nghiệm làm việc", items: [] },
-          { heading: "Dự án kỹ thuật", items: [] },
-          { heading: "Học vấn", items: [] },
-        ],
-        skills: [],
-      };
-
-      const cell = (r, idx) => (r.c && r.c[idx] && r.c[idx].v != null ? String(r.c[idx].v).trim() : "");
-
-      for (const r of rows) {
-        const sec = cell(r, 0);
-        const title = cell(r, 1);
-        const sub = cell(r, 2);
-        const period = cell(r, 3);
-        const roleOrLevel = cell(r, 4);
-        const metricOrUrl = cell(r, 5);
-        const linkLabel = cell(r, 6);
-        const desc = cell(r, 7);
-
-        if (!sec || sec === "Section") continue;
-
-        if (sec === "Profile" && title) {
-          parsed.profile[title] = sub;
-        } else if (sec === "PersonalInfo" && title) {
-          parsed.personalInfo.push({ label: title, value: sub, url: metricOrUrl || "", mono: metricOrUrl.startsWith("http") });
-        } else if (sec === "Language" && title) {
-          parsed.languages.push({ name: title, level: sub, percent: roleOrLevel ? Number(roleOrLevel) : 0 });
-        } else if (sec === "Achievement" && title) {
-          parsed.achievements.push({ title, detail: sub });
-        } else if (sec === "Experience" && title) {
-          parsed.timelineSections[0].items.push({ org: title, sub, period, role: roleOrLevel, url: metricOrUrl || "", urlLabel: linkLabel || "", desc });
-        } else if (sec === "Project" && title) {
-          parsed.timelineSections[1].items.push({ org: title, sub, period, role: roleOrLevel, url: metricOrUrl || "", urlLabel: linkLabel || "GitHub ↗", desc });
-        } else if (sec === "Education" && title) {
-          parsed.timelineSections[2].items.push({ org: title, sub, period, role: roleOrLevel, badge: metricOrUrl || "", desc });
-        } else if (sec === "Skill" && title) {
-          parsed.skills.push({ name: title, percent: Number(roleOrLevel) || 75 });
-        }
-      }
-
-      return parsed;
-    }
-
-    async function loadFromGoogleSheets() {
-      const statusEl = document.getElementById("syncStatus");
-      try {
-        const url = `https://docs.google.com/spreadsheets/d/${SHEET_ID}/gviz/tq?tqx=out:json&sheet=${encodeURIComponent(SHEET_NAME)}`;
-        const res = await fetch(url);
-        if (!res.ok) throw new Error("HTTP " + res.status);
-        const text = await res.text();
-        const sheetData = parseSheetPayload(text);
-        renderCV(sheetData);
-        statusEl.textContent = "Đã đồng bộ từ Google Sheets";
-      } catch (err) {
-        statusEl.textContent = "";
-      }
-    }
-
-    document.getElementById("fitToggleBtn").addEventListener("click", () => {
-      fitToScreen = !fitToScreen;
-      document.getElementById("fitToggleLabel").textContent = fitToScreen
-        ? "Đang căn vừa màn hình"
-        : "Kích thước gốc 100%";
-      applyAutoFit();
-    });
-
-    window.addEventListener("resize", applyAutoFit);
-
-    document.getElementById("printBtn").addEventListener("click", () => {
-      window.print();
-    });
-
-    let toastTimer;
-    function showToast(msg) {
-      const toast = document.getElementById("toast");
-      toast.textContent = msg;
-      toast.classList.remove("hidden");
-      clearTimeout(toastTimer);
-      toastTimer = setTimeout(() => toast.classList.add("hidden"), 2500);
-    }
-
-    document.getElementById("copyEmailBtn").addEventListener("click", () => {
-      const email = activeData.profile.email;
-      if (navigator.clipboard && navigator.clipboard.writeText) {
-        navigator.clipboard.writeText(email).then(() => showToast("Đã sao chép: " + email)).catch(() => fallbackCopy(email));
-      } else {
-        fallbackCopy(email);
-      }
-    });
-
-    function fallbackCopy(text) {
-      const ta = document.createElement("textarea");
-      ta.value = text;
-      ta.style.position = "fixed";
-      ta.style.opacity = "0";
-      document.body.appendChild(ta);
-      ta.select();
-      try {
-        document.execCommand("copy");
-        showToast("Đã sao chép: " + text);
-      } catch (e) {
-        showToast("Không thể sao chép tự động");
-      }
-      document.body.removeChild(ta);
-    }
-
-    renderCV(DEFAULT_CV_DATA);
-    loadFromGoogleSheets();
-  </script>
 </body>
 </html>
