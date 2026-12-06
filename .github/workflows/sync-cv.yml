@@ -1,0 +1,50 @@
+name: Sync CV with Google Sheets
+
+on:
+  schedule:
+    - cron: '17 * * * *'
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - index.html
+      - scripts/sync_cv.py
+      - .github/workflows/sync-cv.yml
+
+permissions:
+  contents: read
+
+concurrency:
+  group: cv-pages
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - name: Render the public CV
+        env:
+          CV_SHEET_ID: ${{ secrets.CV_SHEET_ID }}
+          CV_SHEET_GID: ${{ vars.CV_SHEET_GID }}
+        run: python3 scripts/sync_cv.py index.html _site/index.html
+      - uses: actions/upload-pages-artifact@v4
+        with:
+          path: _site
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.publish.outputs.page_url }}
+    steps:
+      - id: publish
+        uses: actions/deploy-pages@v4
