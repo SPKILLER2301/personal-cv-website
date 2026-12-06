@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta name="referrer" content="no-referrer" />
-  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; base-uri 'none'; form-action 'none'; script-src 'sha256-zd/ikPENOxvZNEUoDEIza0jxhLhTUgrXNqtQ51w0d84='; style-src 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data:; connect-src 'none'" />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; base-uri 'none'; form-action 'none'; script-src 'sha256-R0rbkmonTF2y+IQDcov2uk1Os/p/2m/fQrqkho7Dbd8='; style-src 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data:; connect-src 'none'" />
   <title>CV — Phạm Hoàng Hà</title>
   <link id="faviconLink" rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0%25' stop-color='%23262626'/%3E%3Cstop offset='100%25' stop-color='%23444444'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect x='2' y='2' width='60' height='60' rx='15' fill='url(%23g)' stroke='%23ffffff' stroke-opacity='0.22' stroke-width='2'/%3E%3Ccircle cx='50' cy='14' r='4.5' fill='%2310B981'/%3E%3Ctext x='31' y='38' dominant-baseline='middle' text-anchor='middle' fill='%23ffffff' font-family='system-ui,-apple-system,Segoe UI,Arial,sans-serif' font-weight='800' font-size='27' letter-spacing='-1'%3ECV%3C/text%3E%3C/svg%3E" />
   <style>
@@ -301,7 +301,7 @@ SOFTWARE.
   </div>
 
   <!-- Toast -->
-  <div id="toast" class="no-print hidden fixed bottom-5 right-5 z-50 px-4 py-2.5 rounded-xl bg-[#3B3B3B] text-white text-xs font-medium shadow-lg"></div>
+  <div id="toast" role="status" class="no-print hidden fixed bottom-5 right-5 z-50 px-4 py-2.5 rounded-xl bg-[#3B3B3B] text-white text-xs font-medium shadow-lg"></div>
   <script>
 let fitToScreen = true;
 
@@ -333,7 +333,10 @@ document.getElementById("fitToggleBtn").addEventListener("click", () => {
 window.addEventListener("resize", applyAutoFit);
 
 document.addEventListener("contextmenu", (event) => {
-  if (event.button === 2) event.preventDefault();
+  if (event.button !== 2) return;
+
+  event.preventDefault();
+  showToast("Menu chuột phải đã bị tắt trên trang này.");
 });
 
 document.addEventListener("keydown", (event) => {
@@ -342,6 +345,8 @@ document.addEventListener("keydown", (event) => {
   const key = event.key.toLowerCase();
   if ((!event.shiftKey && key === "u") || (event.shiftKey && key === "c")) {
     event.preventDefault();
+    const shortcut = key === "u" ? "Ctrl+U" : "Ctrl+Shift+C";
+    showToast("Phím tắt " + shortcut + " đã bị chặn trên trang này.");
   }
 });
 
