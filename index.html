@@ -111,7 +111,7 @@ SOFTWARE.
         <!-- GIỚI THIỆU -->
         <section>
           <h2 class="font-display text-sm tracking-widest uppercase font-semibold text-white mb-2">Giới thiệu</h2>
-          <p id="cvSummary" class="text-[12px] leading-relaxed text-neutral-300">Sinh viên ngành Khoa học Máy tính tại Trường Đại học Bách Khoa TP.HCM với định hướng phát triển chuyên sâu về Trí tuệ Nhân tạo (AI). Có nền tảng lập trình C/C++, Python, Rust, Java và khả năng ứng dụng thành thạo các công cụ AI vào học tập và giải quyết bài toán kỹ thuật.</p>
+          <p id="cvSummary" class="text-[12px] leading-relaxed text-neutral-300">Sinh viên ngành Khoa học Máy tính tại Trường Đại học Bách Khoa TP.HCM với định hướng phát triển chuyên sâu về Trí tuệ Nhân tạo (AI). Có nền tảng lập trình C/C++ Python Rust Java và khả năng ứng dụng thành thạo các công cụ AI vào học tập và giải quyết bài toán kỹ thuật.</p>
         </section>
 
         <div class="border-t border-white/20"></div>
@@ -120,25 +120,12 @@ SOFTWARE.
         <section class="space-y-2.5">
           <h2 class="font-display text-sm tracking-widest uppercase font-semibold text-white">Thông tin cá nhân</h2>
           <div id="personalInfoList" class="space-y-2 text-[11.5px]">
-            <div>
-              <p class="font-semibold text-white">Ngày sinh</p>
-              <p class="text-neutral-300">11/07/2006</p>
-            </div>
-            <div>
-              <p class="font-semibold text-white">GitHub</p>
-              <a href="https://github.com/SPKILLER2301" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1 text-neutral-200 hover:text-white underline decoration-white/35 underline-offset-2 transition-colors font-mono text-[11.5px]">
-                <span>github.com/SPKILLER2301</span>
-                <span class="no-print text-[10px] opacity-75">↗</span>
-              </a>
-            </div>
-            <div>
-              <p class="font-semibold text-white">Định hướng</p>
-              <p class="text-neutral-300">Trí tuệ Nhân tạo (AI)</p>
-            </div>
-            <div>
-              <p class="font-semibold text-white">Sẵn sàng làm việc</p>
-              <p class="text-neutral-300">Thực tập / Bán thời gian</p>
-            </div>
+            <!-- cv:personal -->
+            <div><p class="font-semibold text-white">Ngày sinh</p><p class="text-neutral-300">11/07/2006</p></div>
+            <div><p class="font-semibold text-white">GitHub</p><a href="https://github.com/SPKILLER2301" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1 text-neutral-200 hover:text-white underline decoration-white/35 underline-offset-2 transition-colors font-mono text-[11.5px]"><span>github.com/SPKILLER2301</span><span class="no-print text-[10px] opacity-75">↗</span></a></div>
+            <div><p class="font-semibold text-white">Định hướng</p><p class="text-neutral-300">Trí tuệ Nhân tạo (AI)</p></div>
+            <div><p class="font-semibold text-white">Sẵn sàng làm việc</p><p class="text-neutral-300">Thực tập / Bán thời gian</p></div>
+            <!-- /cv:personal -->
           </div>
         </section>
 
@@ -148,27 +135,18 @@ SOFTWARE.
         <section class="space-y-2.5">
           <h2 class="font-display text-sm tracking-widest uppercase font-semibold text-white">Ngoại ngữ</h2>
           <div id="languagesList" class="space-y-2.5 text-[11px] uppercase tracking-wider text-neutral-200">
-            <div>
-              <div class="flex justify-between mb-1">
-                <span>Tiếng Việt</span>
-                <span class="text-neutral-400">Bản ngữ</span>
-              </div>
-              <div class="h-1.5 w-full bg-white/20">
-                <div class="h-full bg-white" style="width: 100%"></div>
-              </div>
-            </div>
-            <div>
-              <div class="flex justify-between mb-1">
-                <span>Tiếng Anh</span>
-              </div>
-              <div class="h-1.5 w-full bg-white/20">
-                <div class="h-full bg-white" style="width: 100%"></div>
-              </div>
-            </div>
+            <!-- cv:languages -->
+            <div><div class="flex justify-between mb-1"><span>Tiếng Việt</span><span class="text-neutral-400">Bản ngữ</span></div><div class="h-1.5 w-full bg-white/20"><div class="h-full bg-white" style="width: 100%"></div></div></div>
+            <div><div class="flex justify-between mb-1"><span>Tiếng Anh</span></div><div class="h-1.5 w-full bg-white/20"><div class="h-full bg-white" style="width: 50%"></div></div></div>
+            <!-- /cv:languages -->
           </div>
         </section>
 
         <div class="border-t border-white/20"></div>
+
+        <!-- cv:achievements -->
+
+        <!-- /cv:achievements -->
 
         <!-- SỞ THÍCH -->
         <section>
@@ -194,7 +172,7 @@ SOFTWARE.
                   <path fill-rule="evenodd" d="M5.05 4.05a7 7 0 119.9 9.9L10 18.9l-4.95-4.95a7 7 0 010-9.9zM10 11a2 2 0 100-4 2 2 0 000 4z" clip-rule="evenodd" />
                 </svg>
               </span>
-              <span id="cvLocation">Đông Hòa, TP. Hồ Chí Minh, Việt Nam</span>
+              <span id="cvLocation">Đông Hòa TP. Hồ Chí Minh Việt Nam</span>
             </div>
 
             <div class="flex items-center gap-2.5 pb-1.5 border-b border-neutral-200">
@@ -219,88 +197,55 @@ SOFTWARE.
         </header>
 
         <div class="flex flex-col gap-5">
+          <!-- cv:sections -->
           <section>
-            <h2 class="font-display text-base font-semibold uppercase tracking-wider text-[#2B2B2B] pb-1.5 border-b border-neutral-400">
-              Kinh nghiệm làm việc
-            </h2>
-            <div class="mt-3.5 space-y-4">
-              <div class="grid grid-cols-1 sm:grid-cols-12 gap-2 sm:gap-0">
-                <div class="sm:col-span-4 pr-4">
-                  <p class="text-[12px] font-bold uppercase text-[#2B2B2B]">ĐH Bách Khoa TP.HCM</p>
-                  <p class="text-[11.5px] text-neutral-500">Đông Hòa TP. Hồ Chí Minh</p>
-                  <p class="text-[11px] text-neutral-500 mt-0.5">08/2024 - Hiện tại</p>
-                </div>
-                <div class="sm:col-span-8 relative sm:pl-6 sm:border-l border-neutral-400">
-                  <span class="hidden sm:block absolute -left-[5px] top-1.5 w-2.5 h-2.5 rounded-full bg-[#3B3B3B]"></span>
-                  <p class="text-[12px] text-neutral-600 mt-1 leading-relaxed">Theo học chuyên ngành Khoa học Máy tính rèn luyện tư duy lập trình với C/C++ Python Rust Java và tìm hiểu ứng dụng Trí tuệ Nhân tạo.</p>
-                </div>
-              </div>
-            </div>
-          </section>
-          <section>
-            <h2 class="font-display text-base font-semibold uppercase tracking-wider text-[#2B2B2B] pb-1.5 border-b border-neutral-400">
-              Học vấn
-            </h2>
-            <div class="mt-3.5 space-y-4">
-              <div class="grid grid-cols-1 sm:grid-cols-12 gap-2 sm:gap-0">
-                <div class="sm:col-span-4 pr-4">
-                  <p class="text-[12px] font-bold uppercase text-[#2B2B2B]">ĐH Bách Khoa TP.HCM</p>
-                  <p class="text-[11.5px] text-neutral-500">TP. Hồ Chí Minh</p>
-                  <p class="text-[11px] text-neutral-500 mt-0.5">2024 - 2028 (Dự kiến)</p>
-                </div>
-                <div class="sm:col-span-8 relative sm:pl-6 sm:border-l border-neutral-400">
-                  <span class="hidden sm:block absolute -left-[5px] top-1.5 w-2.5 h-2.5 rounded-full bg-[#3B3B3B]"></span>
-                  <div class="flex justify-end">
-                    <span class="text-[11.5px] font-bold text-[#2B2B2B]">GPA: 3.40 / 4.00</span>
+                      <h2 class="font-display text-base font-semibold uppercase tracking-wider text-[#2B2B2B] pb-1.5 border-b border-neutral-400">Kinh nghiệm làm việc</h2>
+                      <div class="mt-3.5 space-y-4">
+                <div class="grid grid-cols-1 sm:grid-cols-12 gap-2 sm:gap-0">
+                  <div class="sm:col-span-4 pr-4">
+                    <p class="text-[12px] font-bold uppercase text-[#2B2B2B]">ĐH Bách Khoa TP.HCM</p>
+                    <p class="text-[11.5px] text-neutral-500">Đông Hòa TP. Hồ Chí Minh</p>
+                    <p class="text-[11px] text-neutral-500 mt-0.5">08/2024 - Hiện tại</p>
                   </div>
-                  <p class="text-[12px] text-neutral-600 mt-1 leading-relaxed">Chuyên ngành Khoa học Máy tính định hướng Trí tuệ Nhân tạo (AI).</p>
+                  <div class="sm:col-span-8 relative sm:pl-6 sm:border-l border-neutral-400">
+                    <span class="hidden sm:block absolute -left-[5px] top-1.5 w-2.5 h-2.5 rounded-full bg-[#3B3B3B]"></span>
+                    <p class="text-[12px] font-semibold">Sinh viên Khoa học Máy tính</p>
+                    <p class="text-[12px] text-neutral-600 mt-1 leading-relaxed">Theo học chuyên ngành Khoa học Máy tính rèn luyện tư duy lập trình với C/C++ Python Rust Java và tìm hiểu ứng dụng Trí tuệ Nhân tạo.</p>
+                  </div>
                 </div>
               </div>
-            </div>
-          </section>
-          <section>
-            <h2 class="font-display text-base font-semibold uppercase tracking-wider text-[#2B2B2B] pb-1.5 border-b border-neutral-400">
-              Kỹ năng
-            </h2>
-            <div class="mt-3.5 grid grid-cols-1 sm:grid-cols-2 gap-x-8 gap-y-3.5 text-[11px] uppercase tracking-wider font-medium text-[#2B2B2B]">
-              <div>
-                <p class="mb-1">C / C++</p>
-                <div class="h-1.5 w-full bg-neutral-200">
-                  <div class="h-full bg-[#3B3B3B]" style="width: 80%"></div>
+                    </section>
+
+
+                    <section>
+                      <h2 class="font-display text-base font-semibold uppercase tracking-wider text-[#2B2B2B] pb-1.5 border-b border-neutral-400">Học vấn</h2>
+                      <div class="mt-3.5 space-y-4">
+                <div class="grid grid-cols-1 sm:grid-cols-12 gap-2 sm:gap-0">
+                  <div class="sm:col-span-4 pr-4">
+                    <p class="text-[12px] font-bold uppercase text-[#2B2B2B]">ĐH Bách Khoa TP.HCM</p>
+                    <p class="text-[11.5px] text-neutral-500">TP. Hồ Chí Minh</p>
+                    <p class="text-[11px] text-neutral-500 mt-0.5">2024 - 2028 (Dự kiến)</p>
+                  </div>
+                  <div class="sm:col-span-8 relative sm:pl-6 sm:border-l border-neutral-400">
+                    <span class="hidden sm:block absolute -left-[5px] top-1.5 w-2.5 h-2.5 rounded-full bg-[#3B3B3B]"></span>
+                    <p class="text-[12px] font-semibold">Cử nhân Khoa học Máy tính</p><div class="flex items-center justify-end gap-2"><span class="text-[11.5px] font-bold">GPA: 3.40 / 4.00</span></div>
+                    <p class="text-[12px] text-neutral-600 mt-1 leading-relaxed">Chuyên ngành Khoa học Máy tính định hướng Trí tuệ Nhân tạo (AI).</p>
+                  </div>
                 </div>
               </div>
-              <div>
-                <p class="mb-1">Python</p>
-                <div class="h-1.5 w-full bg-neutral-200">
-                  <div class="h-full bg-[#3B3B3B]" style="width: 80%"></div>
-                </div>
-              </div>
-              <div>
-                <p class="mb-1">Rust</p>
-                <div class="h-1.5 w-full bg-neutral-200">
-                  <div class="h-full bg-[#3B3B3B]" style="width: 70%"></div>
-                </div>
-              </div>
-              <div>
-                <p class="mb-1">Java</p>
-                <div class="h-1.5 w-full bg-neutral-200">
-                  <div class="h-full bg-[#3B3B3B]" style="width: 70%"></div>
-                </div>
-              </div>
-              <div>
-                <p class="mb-1">HTML / CSS / JavaScript (Cơ bản)</p>
-                <div class="h-1.5 w-full bg-neutral-200">
-                  <div class="h-full bg-[#3B3B3B]" style="width: 60%"></div>
-                </div>
-              </div>
-              <div>
-                <p class="mb-1">Sử dụng các công cụ AI</p>
-                <div class="h-1.5 w-full bg-neutral-200">
-                  <div class="h-full bg-[#3B3B3B]" style="width: 85%"></div>
-                </div>
-              </div>
-            </div>
-          </section>
+                    </section>
+
+
+                    <section>
+                      <h2 class="font-display text-base font-semibold uppercase tracking-wider text-[#2B2B2B] pb-1.5 border-b border-neutral-400">Kỹ năng</h2>
+                      <div class="mt-3.5 grid grid-cols-1 sm:grid-cols-2 gap-x-8 gap-y-3.5 text-[11px] uppercase tracking-wider font-medium text-[#2B2B2B]"><div><p class="mb-1">C / C++</p><div class="h-1.5 w-full bg-neutral-200"><div class="h-full bg-[#3B3B3B]" style="width: 80%"></div></div></div>
+          <div><p class="mb-1">Python</p><div class="h-1.5 w-full bg-neutral-200"><div class="h-full bg-[#3B3B3B]" style="width: 80%"></div></div></div>
+          <div><p class="mb-1">Rust</p><div class="h-1.5 w-full bg-neutral-200"><div class="h-full bg-[#3B3B3B]" style="width: 70%"></div></div></div>
+          <div><p class="mb-1">Java</p><div class="h-1.5 w-full bg-neutral-200"><div class="h-full bg-[#3B3B3B]" style="width: 70%"></div></div></div>
+          <div><p class="mb-1">HTML / CSS / JavaScript (Cơ bản)</p><div class="h-1.5 w-full bg-neutral-200"><div class="h-full bg-[#3B3B3B]" style="width: 60%"></div></div></div>
+          <div><p class="mb-1">Sử dụng các công cụ AI</p><div class="h-1.5 w-full bg-neutral-200"><div class="h-full bg-[#3B3B3B]" style="width: 85%"></div></div></div></div>
+                    </section>
+          <!-- /cv:sections -->
         </div>
       </div>
     </main>
