@@ -57,14 +57,20 @@ SOFTWARE.
         display: none !important;
       }
       #cvScaleWrapper {
+        display: block;
         height: auto !important;
       }
-      .cv-sheet {
+      #cvSheet {
+        grid-template-columns: minmax(0, 1fr) minmax(0, 2fr);
         box-shadow: none !important;
         margin: 0 !important;
         max-width: 100% !important;
         width: 100% !important;
         transform: none !important;
+      }
+      #cvSheet > * {
+        grid-column: auto;
+        min-width: 0;
       }
       @page {
         size: A4;
